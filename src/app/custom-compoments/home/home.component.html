@@ -1,45 +1,61 @@
 <main class="page">
     <div class="card">
         <header class="header">
-            <div>
+            <!-- <div>
+                <h1>Signal: {{ count() }}</h1>
+                <h1>Property: {{ property }}</h1>
+                <br>
+                <button (click)="count.set(count() + 1)">Increment Signal</button>
+                <button (click)="property = property + 1">Increment Property</button>
                 <h1>Expense Tracker</h1>
-                <p class="subtitle">{{ selectedMonth }} · Monthly Budget: ₹{{ monthlyBudget }}</p>
+                <p class="subtitle">{{ selectedMonth }} · Monthly Budget: ₹{{ monthlyBudget() }}</p>
+            </div> -->
+            <div class="summary-pill">
+                <span>Monthly Budget</span>
+                <strong>₹{{ monthlyBudget() }}</strong>
             </div>
             <div class="summary-pill">
                 <span>Total spent</span>
-                <strong>₹{{ totalSpent }}</strong>
+                <strong>₹{{ totalSpent() }}</strong>
             </div>
         </header>
 
         <div class="summary-note">
-            {{ categorizedCount }} categorized entries · {{ expenses.length - categorizedCount }} mixed or uncategorized entries
+            {{ categorizedCount }} categorized entries · {{ expenses().length - categorizedCount }} mixed or
+            uncategorized entries
+        </div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search expenses..." [(ngModel)]="searchQuery" />
+            <button class="btn" (click)="search()">Submit</button>
+            <button class="btn" (click)="clearSearch()">Clear</button>
         </div>
 
         <!-- Budget status -->
-        @if (totalSpent > monthlyBudget) {
+        @if (totalSpent() > monthlyBudget()) {
         <div class="banner danger">
-            🚨 Over budget by ₹{{ totalSpent - monthlyBudget }}!
+            🚨 Over budget by ₹{{ totalSpent() - monthlyBudget() }}!
         </div>
-        } @else if (totalSpent >= monthlyBudget * 0.7) {
+        } @else if (totalSpent() >= monthlyBudget() * 0.7) {
         <div class="banner warning">
-            ⚠️ Careful — you're close to your monthly limit (₹{{ remainingBudget }} left).
+            ⚠️ Careful — you're close to your monthly limit (₹{{ remainingBudget() }} left).
         </div>
         } @else {
         <div class="banner safe">
-            ✅ On track — ₹{{ remainingBudget }} remaining this month.
+            ✅ On track — ₹{{ remainingBudget() }} remaining this month.
         </div>
         }
 
-        @if (expenses.length === 0) {
+        @if (expenses().length === 0) {
         <div class="empty-state">
             <p>No expenses recorded yet.</p>
             <button class="btn" (click)="resetSampleData()">Restore August 2026 Expenses</button>
         </div>
         } @else {
         <ul class="expense-list">
-            @for (expense of expenses; track expense.id) {
-            <li class="expense-row">
-                <span class="expense-date">{{ expense.date }}</span>
+            @for (expense of expenses(); track expense.id) {
+            <li class="expense-row" [ngClass]="{ 'highlighted': $odd == true }">
+                <span class="expense-date">{{ $index + 1 +" - "}}{{ expense.date }}</span>
                 <span class="expense-title">{{ expense.title || 'No description provided' }}</span>
                 <span [class]="'badge ' + expense.category">
                     {{ getCategoryLabel(expense.category) }}
