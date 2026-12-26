@@ -2,7 +2,8 @@
     <div class="card">
         <header class="header">
             <div>
-                <h1>Expense Tracker</h1>
+                <h1>August 2026 Expenses</h1>
+
                 <p class="subtitle">Monthly Budget: ₹{{ monthlyBudget }}</p>
             </div>
             <div class="summary-pill">
@@ -30,7 +31,8 @@
         @if (expenses.length === 0) {
         <div class="empty-state">
             <p>No expenses recorded yet.</p>
-            <button class="btn" (click)="resetSampleData()">Load Sample Expenses</button>
+            <button class="btn" (click)="resetSampleData()">Load August 2026 Expenses</button>
+
         </div>
         } @else {
         <ul class="expense-list">
@@ -49,6 +51,13 @@
                 @case ('bills') {
                 <span class="badge bills">💡 Bills</span>
                 }
+                @case ('shopping') {
+                <span class="badge shopping">🛍️ Shopping</span>
+                }
+                @case ('entertainment') {
+                <span class="badge entertainment">🎬 Movie</span>
+                }
+
                 @default {
                 <span class="badge other">📦 Other</span>
                 }
