@@ -1,0 +1,67 @@
+<main class="page">
+    <div class="card">
+        <header class="header">
+            <div>
+                <h1>Expense Tracker</h1>
+                <p class="subtitle">Monthly Budget: ₹{{ monthlyBudget }}</p>
+            </div>
+            <div class="summary-pill">
+                <span>Spent</span>
+                <strong>₹{{ totalSpent }}</strong>
+            </div>
+        </header>
+
+        <!-- Budget Status Banner (@if / @else if / @else) -->
+        @if (totalSpent > monthlyBudget) {
+        <div class="banner danger">
+            🚨 Over budget by ₹{{ totalSpent - monthlyBudget }}!
+        </div>
+        } @else if (totalSpent >= monthlyBudget * 0.7) {
+        <div class="banner warning">
+            ⚠️ Careful — you're close to your monthly limit (₹{{ remainingBudget }} left).
+        </div>
+        } @else {
+        <div class="banner safe">
+            ✅ On track — ₹{{ remainingBudget }} remaining this month.
+        </div>
+        }
+
+        <!-- Expense List or Empty State (@if / @else + @for + @switch) -->
+        @if (expenses.length === 0) {
+        <div class="empty-state">
+            <p>No expenses recorded yet.</p>
+            <button class="btn" (click)="resetSampleData()">Load Sample Expenses</button>
+        </div>
+        } @else {
+        <ul class="expense-list">
+            @for (expense of expenses; track expense.id) {
+            <li class="expense-row">
+                <span class="expense-date">{{ expense.date }}</span>
+                <span class="expense-title">{{ expense.title }}</span>
+
+                @switch (expense.category) {
+                @case ('food') {
+                <span class="badge food">🍔 Food</span>
+                }
+                @case ('travel') {
+                <span class="badge travel">🚆 Travel</span>
+                }
+                @case ('bills') {
+                <span class="badge bills">💡 Bills</span>
+                }
+                @default {
+                <span class="badge other">📦 Other</span>
+                }
+                }
+
+                <span class="expense-amount">₹{{ expense.amount }}</span>
+            </li>
+            }
+        </ul>
+
+        <div class="footer-actions">
+            <button class="btn-ghost" (click)="clearExpenses()">Clear List (Test Empty State)</button>
+        </div>
+        }
+    </div>
+</main>

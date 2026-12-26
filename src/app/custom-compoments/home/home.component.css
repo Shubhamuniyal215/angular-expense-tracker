@@ -1,0 +1,199 @@
+:host {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: #0f172a;
+}
+
+.page {
+    min-height: 100vh;
+    background: #f1f5f9;
+    padding: 40px 16px;
+    box-sizing: border-box;
+}
+
+.card {
+    max-width: 640px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.subtitle {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.summary-pill {
+    text-align: right;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 8px 14px;
+    border-radius: 12px;
+}
+
+.summary-pill span {
+    display: block;
+    font-size: 0.75rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.summary-pill strong {
+    font-size: 1.15rem;
+}
+
+/* Status Banners */
+.banner {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    border-left: 4px solid transparent;
+}
+
+.banner.safe {
+    background: #ecfdf5;
+    color: #065f46;
+    border-left-color: #10b981;
+}
+
+.banner.warning {
+    background: #fffbeb;
+    color: #92400e;
+    border-left-color: #f59e0b;
+}
+
+.banner.danger {
+    background: #fef2f2;
+    color: #991b1b;
+    border-left-color: #ef4444;
+}
+
+/* Expense List */
+.expense-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.expense-row {
+    display: grid;
+    grid-template-columns: 1fr auto 90px;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 8px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.expense-row:last-child {
+    border-bottom: none;
+}
+
+.expense-title {
+    font-weight: 500;
+}
+
+.expense-amount {
+    text-align: right;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Category Badges */
+.badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.badge.food {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.badge.travel {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.badge.bills {
+    background: #f3e8ff;
+    color: #6b21a8;
+}
+
+.badge.other {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+/* Empty State & Buttons */
+.empty-state {
+    text-align: center;
+    padding: 36px 16px;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+}
+
+.btn {
+    margin-top: 10px;
+    background: #0f172a;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.footer-actions {
+    margin-top: 16px;
+    text-align: right;
+}
+
+.btn-ghost {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.btn-ghost:hover {
+    color: #ef4444;
+}
+
+.expense-row {
+    display: grid;
+    grid-template-columns: 64px 1fr auto 90px;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 8px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.expense-date {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #64748b;
+    white-space: nowrap;
+}
