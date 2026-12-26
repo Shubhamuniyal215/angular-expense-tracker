@@ -74,6 +74,8 @@ export class HomeComponent {
   // Amounts are kept negative because that is how they appear in your sheet.
   // Exact transaction dates were not provided, so row numbers are used as labels.
   expenses = signal<Expense[]>(AUGUST_2026_EXPENSES.map(expense => ({ ...expense })));
+  expensesAll = signal<Expense[]>(AUGUST_2026_EXPENSES.map(expense => ({ ...expense })));
+
 
   // get totalSpent(): number {
   //   return this.expenses().reduce((sum, item) => sum + Math.abs(item.amount), 0);
@@ -92,8 +94,13 @@ export class HomeComponent {
   }
 
   search() {
+    if (this.searchQuery().trim() === "") {
+      this.expenses.set(AUGUST_2026_EXPENSES.map(expense => ({ ...expense })));
+      return;
+    }
+    console.log('searchQuery', this.searchQuery());
     const query = this.searchQuery();
-    this.expenses.set(this.expenses().filter(item =>
+    this.expenses.set(this.expensesAll().filter(item =>
       item.title.toLowerCase().includes(query.toLowerCase())));
 
 
