@@ -28,20 +28,20 @@ interface Expense {
 // Kept separate so the reset button can restore the original August list.
 const AUGUST_2026_EXPENSES: Expense[] = [
 
-  { id: 8, date: 'Row 8', title: 'Shankar paranthe, body wash', amount: -788, category: 'mixed' },
-  { id: 10, date: 'Row 10', title: 'Red T-shirt for me and Shiksha didi', amount: -948, category: 'shopping' },
-  { id: 13, date: 'Row 13', title: 'Return to home', amount: -1390, category: 'travel' },
-  { id: 14, date: 'Row 14', title: 'Besan laddoo', amount: -555, category: 'snacks' },
-  { id: 15, date: 'Row 15', title: 'Cheese, safale, momo, chowmin for home', amount: -400, category: 'food' },
-  { id: 16, date: 'Row 16', title: 'Movie Batwara 1947', amount: -1927, category: 'entertainment' },
-  { id: 19, date: 'Row 19', title: 'Blinkit sauce, facewash, fresh fries', amount: -1741, category: 'mixed' },
-  { id: 21, date: 'Row 21', title: 'Mummy Airtel recharge', amount: -1134, category: 'recharge' },
-  { id: 22, date: 'Row 22', title: 'Junk food for wife and sisters', amount: -1511, category: 'food' },
-  { id: 23, date: 'Row 23', title: 'Sharad cap for tehrwi and red chilli powder', amount: -437, category: 'mixed' },
-  { id: 25, date: 'Row 25', title: 'Blinkit chips', amount: -359, category: 'snacks' },
-  { id: 27, date: 'Row 27', title: 'Coconut water for papa', amount: -570, category: 'beverages' },
-  { id: 28, date: 'Row 28', title: 'Cap, mobile cases, mobile charger, bathroom shelf', amount: -1732, category: 'mixed' },
-  { id: 29, date: 'Row 29', title: 'Kurti for wife', amount: -375, category: 'shopping' },
+  { id: 8, date: 'August 8', title: 'Shankar paranthe, body wash', amount: -788, category: 'mixed' },
+  { id: 10, date: 'August 10', title: 'Red T-shirt for me and Shiksha didi', amount: -948, category: 'shopping' },
+  { id: 13, date: 'August 13', title: 'Return to home', amount: -1390, category: 'travel' },
+  { id: 14, date: 'August 14', title: 'Besan laddoo', amount: -555, category: 'snacks' },
+  { id: 15, date: 'August 15', title: 'Cheese, safale, momo, chowmin for home', amount: -400, category: 'food' },
+  { id: 16, date: 'August 16', title: 'Movie Batwara 1947', amount: -1927, category: 'entertainment' },
+  { id: 19, date: 'August 19', title: 'Blinkit sauce, facewash, fresh fries', amount: -1741, category: 'mixed' },
+  { id: 21, date: 'August 21', title: 'Mummy Airtel recharge', amount: -1134, category: 'recharge' },
+  { id: 22, date: 'August 22', title: 'Junk food for wife and sisters', amount: -1511, category: 'food' },
+  { id: 23, date: 'August 23', title: 'Sharad cap for tehrwi and red chilli powder', amount: -437, category: 'mixed' },
+  { id: 25, date: 'August 25', title: 'Blinkit chips', amount: -359, category: 'snacks' },
+  { id: 27, date: 'August 27', title: 'Coconut water for papa', amount: -570, category: 'beverages' },
+  { id: 28, date: 'August 28', title: 'Cap, mobile cases, mobile charger, bathroom shelf', amount: -1732, category: 'mixed' },
+  { id: 29, date: 'August 29', title: 'Kurti for wife', amount: -375, category: 'shopping' },
 ];
 
 @Component({
